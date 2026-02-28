@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Calendar App</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="sidebar-header">
+        <h2>Calendar</h2>
+        <button id="new-event-btn" class="btn-primary">+ New Event</button>
+      </div>
+
+      <!-- Mini calendar -->
+      <div class="mini-calendar">
+        <div class="mini-nav">
+          <button id="mini-prev">&lsaquo;</button>
+          <span id="mini-month-year"></span>
+          <button id="mini-next">&rsaquo;</button>
+        </div>
+        <div class="mini-grid">
+          <span class="mini-day-header">Su</span>
+          <span class="mini-day-header">Mo</span>
+          <span class="mini-day-header">Tu</span>
+          <span class="mini-day-header">We</span>
+          <span class="mini-day-header">Th</span>
+          <span class="mini-day-header">Fr</span>
+          <span class="mini-day-header">Sa</span>
+        </div>
+        <div id="mini-days" class="mini-grid"></div>
+      </div>
+
+      <!-- Upcoming events list -->
+      <div class="upcoming">
+        <h3>Upcoming Events</h3>
+        <ul id="upcoming-list"></ul>
+      </div>
+    </aside>
+
+    <!-- Main calendar view -->
+    <main class="main-view">
+      <header class="main-header">
+        <div class="nav-controls">
+          <button id="prev-btn" class="nav-btn">&lsaquo;</button>
+          <button id="today-btn" class="btn-outline">Today</button>
+          <button id="next-btn" class="nav-btn">&rsaquo;</button>
+        </div>
+        <h1 id="current-month-year"></h1>
+        <div class="view-switcher">
+          <button class="view-btn active" data-view="month">Month</button>
+          <button class="view-btn" data-view="week">Week</button>
+          <button class="view-btn" data-view="day">Day</button>
+        </div>
+      </header>
+
+      <!-- Month view -->
+      <div id="month-view" class="calendar-view">
+        <div class="day-headers">
+          <span>Sunday</span><span>Monday</span><span>Tuesday</span>
+          <span>Wednesday</span><span>Thursday</span><span>Friday</span><span>Saturday</span>
+        </div>
+        <div id="calendar-grid" class="calendar-grid"></div>
+      </div>
+
+      <!-- Week view -->
+      <div id="week-view" class="calendar-view hidden">
+        <div class="week-grid-header">
+          <div class="time-gutter"></div>
+          <div id="week-day-headers" class="week-day-headers"></div>
+        </div>
+        <div class="week-body">
+          <div id="week-time-labels" class="week-time-labels"></div>
+          <div id="week-columns" class="week-columns"></div>
+        </div>
+      </div>
+
+      <!-- Day view -->
+      <div id="day-view" class="calendar-view hidden">
+        <div class="day-view-header">
+          <div class="time-gutter"></div>
+          <div id="day-view-title" class="day-view-title"></div>
+        </div>
+        <div class="day-body">
+          <div id="day-time-labels" class="day-time-labels"></div>
+          <div id="day-column" class="day-column"></div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Event Modal -->
+  <div id="event-modal" class="modal hidden">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2 id="modal-title">New Event</h2>
+        <button id="modal-close" class="modal-close">&times;</button>
+      </div>
+      <form id="event-form">
+        <div class="form-group">
+          <label for="event-name">Event Title *</label>
+          <input type="text" id="event-name" placeholder="Add title" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="event-date">Date *</label>
+            <input type="date" id="event-date" required />
+          </div>
+          <div class="form-group">
+            <label for="event-color">Color</label>
+            <select id="event-color">
+              <option value="blue">Blue</option>
+              <option value="green">Green</option>
+              <option value="red">Red</option>
+              <option value="purple">Purple</option>
+              <option value="orange">Orange</option>
+              <option value="teal">Teal</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group checkbox-group">
+          <input type="checkbox" id="all-day" checked />
+          <label for="all-day">All day</label>
+        </div>
+        <div id="time-fields" class="form-row hidden">
+          <div class="form-group">
+            <label for="event-start">Start Time</label>
+            <input type="time" id="event-start" value="09:00" />
+          </div>
+          <div class="form-group">
+            <label for="event-end">End Time</label>
+            <input type="time" id="event-end" value="10:00" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="event-desc">Description</label>
+          <textarea id="event-desc" rows="3" placeholder="Add description (optional)"></textarea>
+        </div>
+        <div class="form-group">
+          <label for="event-recur">Recurrence</label>
+          <select id="event-recur">
+            <option value="none">None</option>
+            <option value="daily">Daily</option>
+            <option value="weekly">Weekly</option>
+            <option value="monthly">Monthly</option>
+          </select>
+        </div>
+        <div class="modal-actions">
+          <button type="button" id="delete-event-btn" class="btn-danger hidden">Delete</button>
+          <button type="button" id="cancel-btn" class="btn-outline">Cancel</button>
+          <button type="submit" class="btn-primary">Save Event</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Event detail popover -->
+  <div id="event-popover" class="event-popover hidden">
+    <button id="popover-close" class="popover-close">&times;</button>
+    <div class="popover-color-bar" id="popover-color-bar"></div>
+    <h3 id="popover-title"></h3>
+    <p id="popover-date"></p>
+    <p id="popover-time" class="popover-time"></p>
+    <p id="popover-desc" class="popover-desc"></p>
+    <div class="popover-actions">
+      <button id="popover-edit" class="btn-outline btn-sm">Edit</button>
+      <button id="popover-delete" class="btn-danger btn-sm">Delete</button>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
